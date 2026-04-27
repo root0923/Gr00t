@@ -343,6 +343,83 @@ MODALITY_CONFIGS = {
             ],
         ),
     },
+    ##### Custom embodiments #####
+    "alphabot": {
+        "video": ModalityConfig(
+            delta_indices=[0],
+            modality_keys=[
+                "front",
+                "wrist_left",
+                "wrist_right",
+            ],
+        ),
+        "state": ModalityConfig(
+            delta_indices=[0],
+            modality_keys=[
+                "arm",
+                "gripper",
+            ],
+        ),
+        "action": ModalityConfig(
+            delta_indices=list(range(0, 30)),
+            modality_keys=[
+                "arm",
+                "gripper",
+            ],
+            action_configs=[
+                ActionConfig(
+                    rep=ActionRepresentation.RELATIVE,
+                    type=ActionType.NON_EEF,
+                    format=ActionFormat.DEFAULT,
+                    state_key="arm",
+                ),
+                ActionConfig(
+                    rep=ActionRepresentation.ABSOLUTE,
+                    type=ActionType.NON_EEF,
+                    format=ActionFormat.DEFAULT,
+                ),
+            ],
+        ),
+        "language": ModalityConfig(
+            delta_indices=[0],
+            modality_keys=["annotation.human.action.task_description"],
+        ),
+    },
+    "new_embodiment": {
+        "video": ModalityConfig(
+            delta_indices=[0],
+            modality_keys=[
+                "front",
+                "wrist_right",
+            ],
+        ),
+        "state": ModalityConfig(
+            delta_indices=[0],
+            modality_keys=[
+                "arm",  # 7 joints
+            ],
+        ),
+        "action": ModalityConfig(
+            delta_indices=list(range(0, 30)),
+            modality_keys=[
+                "arm",
+            ],
+            action_configs=[
+                # left_arm: RELATIVE means model learns deltas from current joint angles
+                # Dataset stores ABSOLUTE joint angles, processor converts to relative during training
+                ActionConfig(
+                    rep=ActionRepresentation.RELATIVE,
+                    type=ActionType.NON_EEF,
+                    format=ActionFormat.DEFAULT,
+                    state_key="arm",
+                ),
+            ],
+        ),
+        "language": ModalityConfig(
+            delta_indices=[0],
+            modality_keys=["annotation.human.action.task_description"],
+        ),
+    },
 }
 
 

@@ -54,6 +54,8 @@ class EmbodimentTag(Enum):
     The Behavior R1 Pro robot.
     """
 
+    ALPHABOT = "alphabot"
+
     # New embodiment during post-training
     NEW_EMBODIMENT = "new_embodiment"
     """
