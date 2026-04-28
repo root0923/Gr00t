@@ -14,9 +14,9 @@ Convert your teleop H5 data to the LeRobot V2 format required by GR00T:
 
 ```bash
 uv run python alphabot_deploy/convert_press_green_button.py \
-    --input-dir /home/ysy/data/teleop_data/0423_press_green_button \
-    --output-dir /home/ysy/data/lerobot_datasets/press_green_button \
-    --cameras camera_head_image camera_chest_image \
+    --input-dir /home/ysy/data/teleop_data/20260428 \
+    --output-dir /home/ysy/data/lerobot_datasets/press_3cameras \
+    --cameras camera_head_image camera_left_image camera_chest_image \
     --task-description "Press the green button" \
     --fps 30
 ```
