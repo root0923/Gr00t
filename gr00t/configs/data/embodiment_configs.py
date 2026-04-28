@@ -390,6 +390,7 @@ MODALITY_CONFIGS = {
             delta_indices=[0],
             modality_keys=[
                 "front",
+                "wrist_left",
                 "wrist_right",
             ],
         ),

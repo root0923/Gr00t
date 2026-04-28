@@ -308,9 +308,9 @@ class AlphabotRobotInterface:
         gripper_target = action_dict.get("gripper", 0.0)
         gripper = int(np.clip(gripper_target, 1, 1000))
         if gripper > 500:
-            self.robot.rm_set_gripper_position(1000, False, 1)
+            self.robot.rm_set_gripper_position(1000, True, 1)
         else:
-            self.robot.rm_set_gripper_position(1, False, 1)
+            self.robot.rm_set_gripper_position(1, True, 1)
 
     def disconnect(self):
         """Cleanup and disconnect from robot."""

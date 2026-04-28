@@ -27,11 +27,12 @@ import numpy as np
 import pandas as pd
 from tqdm import tqdm
 
-# Default camera names and their output aliases (only head and chest for right arm)
-DEFAULT_CAMERAS = ["camera_head_image", "camera_chest_image"]
+# Default camera names and their output aliases
+DEFAULT_CAMERAS = ["camera_head_image", "camera_left_image", "camera_chest_image"]
 CAMERA_NAME_MAP = {
     "camera_head_image": "front",
-    "camera_chest_image": "wrist_right",  # chest camera is actually right wrist
+    "camera_left_image": "wrist_left",
+    "camera_chest_image": "wrist_right",
 }
 DEFAULT_CHUNK_SIZE = 50
 
