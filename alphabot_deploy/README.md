@@ -13,11 +13,11 @@ This directory contains scripts for deploying GR00T on the Alphabot 7-axis manip
 Convert your teleop H5 data to the LeRobot V2 format required by GR00T:
 
 ```bash
-uv run python alphabot_deploy/convert_press_green_button.py \
-    --input-dir /home/ysy/data/teleop_data/20260428 \
-    --output-dir /home/ysy/data/lerobot_datasets/press_3cameras \
+uv run python alphabot_deploy/convert_open_the_door.py \
+    --input-dir /home/ysy/data/teleop_data/open_212 \
+    --output-dir /home/ysy/data/lerobot_datasets/open_212 \
     --cameras camera_head_image camera_left_image camera_chest_image \
-    --task-description "Press the green button" \
+    --task-description "Open the door" \
     --fps 30
 ```
 

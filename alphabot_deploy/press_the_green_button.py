@@ -698,6 +698,7 @@ def deploy(config: DeployConfig):
                 elapsed = time.time() - step_start
                 if elapsed < dt:
                     time.sleep(dt - elapsed)
+                    logging.info(f"Executed action {i+1}/{num_exec} in {elapsed*1000:.1f}ms (slept for {(dt - elapsed)*1000:.1f}ms)")
                 else:
                     logging.warning(f"Control loop overrun: {elapsed*1000:.1f}ms > {dt*1000:.1f}ms")
 

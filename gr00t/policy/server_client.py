@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 import io
+import time
 from typing import Any, Callable
 
 import msgpack
@@ -135,11 +136,15 @@ class PolicyServer:
                     raise ValueError(f"Unknown endpoint: {endpoint}")
 
                 handler = self._endpoints[endpoint]
+                t0 = time.time()
                 result = (
                     handler.handler(**request.get("data", {}))
                     if handler.requires_input
                     else handler.handler()
                 )
+                elapsed = time.time() - t0
+                if endpoint == "get_action":
+                    print(f"[Inference] {elapsed*1000:.1f} ms")
                 self.socket.send(MsgSerializer.to_bytes(result))
             except Exception as e:
                 print(f"Error in server: {e}")
